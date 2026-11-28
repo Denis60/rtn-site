@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T21:10+01:00",
+ "generatedAt": "2026-11-28T21:38+01:00",
  "inscription": "https://docs.google.com/forms/d/e/1FAIpQLSdoK-db3MX8OSTDcKy6phXWfcXxs46Ox_xmTnMmXpevObmzaQ/viewform",
  "linkedin": "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-charente/",
  "stats": {
@@ -34,6 +34,7 @@
      }
     ],
     "support": "",
+    "texte": "",
     "aConfirmer": false
    },
    {
@@ -45,6 +46,7 @@
      }
     ],
     "support": "",
+    "texte": "",
     "aConfirmer": false
    },
    {
@@ -56,12 +58,14 @@
      }
     ],
     "support": "",
+    "texte": "",
     "aConfirmer": false
    }
   ],
   "participants": null,
   "photo": "",
-  "recap": ""
+  "recap": "",
+  "resume": ""
  },
  "suivantes": [
   {
@@ -103,6 +107,7 @@
       }
      ],
      "support": "",
+     "texte": "📊 Si l'IA fait le travail des juniors, qui deviendront les experts de demain ?\n\nC'est la question qu'a posée Raphaël Nieto (Aliptic) en ouverture du Rendez-vous en terrain numérique du 26 novembre, à la CCI Business School de L'Isle-d'Espagnac.\n\nLes chiffres de l'enquête 2025 des clusters numériques de Nouvelle-Aquitaine sont clairs :\n→ 86 % des entreprises du numérique intègrent déjà l'IA, ou sont en train de le faire\n→ 91 % de celles qui l'ont intégrée constatent des gains de productivité\n→ 88 % ont formé leurs équipes\n→ 87 % reçoivent déjà des demandes d'IA de leurs clients\nL'enquête : https://www.aliptic.net/chiffres-cles-et-etudes.html\n\nPourtant, le risque le plus cité n'est ni la cyber ni la baisse des prix : c'est la perte de compétences. Ce que l'IA automatise, ce sont souvent les tâches confiées aux stagiaires et aux alternants. La piste de Raphaël : repenser leur rôle et faire d'eux les porteurs de l'IA dans les organisations.\n\nPour accompagner ces mutations, un dispositif régional soutient la formation en situation de travail (AFEST) : jusqu'à 70 % des coûts pédagogiques internes pour les entreprises du numérique.\nLe dispositif : https://www.aliptic.net/appui-au-recrutement.html\n\nMerci Raphaël, et merci aux 30 participants pour un échange nourri sur la cybersécurité !",
      "aConfirmer": false
     },
     {
@@ -114,6 +119,7 @@
       }
      ],
      "support": "",
+     "texte": "🎭 Et si l'IA jouait le rôle de votre client ?\n\nJohann Vanaerde a clôturé le RTN du 26 novembre avec le retour d'une journée de formation donnée en 1re année de master ingénierie d'affaires. L'objectif : parcourir en quelques heures un cycle de vente qui prend normalement des mois.\n\nLe dispositif : 15 étudiants répartis en 5 cellules (pilote, architecte, contrôleur), une société fictive de cybersécurité et 5 clients inventés (une clinique, une fromagerie, une régie des eaux…).\n→ Claude et Manus pour formuler et confronter des hypothèses\n→ ChatGPT dans le rôle du dirigeant client, puis de l'acheteur, avec 12 questions maximum\n→ des imprévus en cours de route : budget en baisse de 10 %, deux sites au lieu d'un, cyberattaque chez un concurrent\n→ un comité d'engagement final, avec 35 % de marge minimum à tenir\n\nLe tout avec des outils gratuits.\n\nL'enseignement : avec un bon prompt, l'IA n'est pas qu'un outil qui répond, c'est un interlocuteur qui tient un rôle. Mais face au client, c'est l'humain qui négocie, qui signe… et qui reste responsable.\n\nMerci Johann, et merci à la CCI Business School pour son accueil !",
      "aConfirmer": false
     },
     {
@@ -129,12 +135,14 @@
       }
      ],
      "support": "",
+     "texte": "💡 « Trois lieux de travail, un seul employeur. »\n\nLe GE16 a trouvé cette formule… avec l'IA. Pour un groupement d'employeurs qu'on confond souvent avec l'intérim, c'est un vrai gain de clarté.\n\nAu RTN du 26 novembre, Cédric Vlieghe (communication) et Clément Dumas (RH) ont partagé leur expérience d'utilisateurs de l'IA. Le GE16, c'est une association de 13 permanents, 70 salariés partagés et près de 200 entreprises adhérentes, et un métier très éloigné du numérique.\n\nCe que l'IA a changé chez eux :\n→ un site refait en interne, qui rapproche automatiquement les besoins des entreprises et les disponibilités des salariés\n→ des besoins bien qualifiés dès le premier appel, sans perte d'information\n→ un prototype de simulations 3D pour former à la sécurité sur les vraies machines des adhérents\n\nEt des garde-fous clairs :\n→ une charte IA détaillée\n→ des outils sécurisés pour l'équipe\n→ la liberté pour chacun de ne pas utiliser l'IA\n→ un refus net de trier les candidatures par IA\n\nLeur conviction : ce qui fait la différence, c'est l'humain.\n\nMerci Cédric et Clément pour ce témoignage concret et sincère !",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "assets/photos/soiree-2026-11-26.jpg",
-   "recap": ""
+   "recap": "",
+   "resume": "📊 Le RTN de jeudi dernier a montré la transformation IA sous deux angles : les chiffres de la région, et deux exemples de terrain.\n\nUne trentaine de participants au Rendez-vous en terrain numérique du 26 novembre, accueilli par la CCI Business School à L'Isle-d'Espagnac. Merci pour la salle et le buffet !\n\nAu programme :\n→ Raphaël Nieto (Aliptic) : 86 % des entreprises du numérique de Nouvelle-Aquitaine intègrent déjà l'IA. Le risque le plus cité ? La perte de compétences, car l'IA reprend les tâches des juniors.\n→ Cédric Vlieghe et Clément Dumas (GE16) : un groupement d'employeurs, loin du numérique, qui a refait son site et qualifie mieux les besoins grâce à l'IA, avec une ligne rouge : pas de tri des candidatures par IA.\n→ Johann Vanaerde : une vente complète bouclée en une journée par 15 étudiants en master, avec ChatGPT dans le rôle du client. Sa conclusion : l'IA tient un rôle, l'humain reste responsable.\n\nDans la salle, la cybersécurité a dominé les échanges : beaucoup de TPE confient leurs données à l'IA avant d'avoir sécurisé leurs systèmes.\n\nMerci aux intervenants et à tous les participants !"
   },
   {
    "edition": 14,
@@ -165,6 +173,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -176,12 +185,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "assets/photos/soiree-2026-10-22.jpg",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 13,
@@ -230,6 +241,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -245,6 +257,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -256,6 +269,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -267,12 +281,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "assets/photos/soiree-2026-09-24.jpg",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 12,
@@ -299,6 +315,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -310,6 +327,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -321,12 +339,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 11,
@@ -353,6 +373,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -364,6 +385,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -375,12 +397,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 10,
@@ -412,6 +436,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -423,6 +448,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -434,12 +460,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 9,
@@ -466,6 +494,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -477,6 +506,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -488,6 +518,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -499,12 +530,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 8,
@@ -531,6 +564,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -542,6 +576,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -553,12 +588,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 7,
@@ -585,6 +622,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -596,6 +634,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -607,6 +646,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -618,12 +658,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 6,
@@ -650,6 +692,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -661,6 +704,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -672,12 +716,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 5,
@@ -704,6 +750,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -715,6 +762,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -726,12 +774,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 4,
@@ -758,6 +808,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -769,6 +820,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -780,12 +832,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 3,
@@ -806,6 +860,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -817,12 +872,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 2,
@@ -843,6 +900,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -854,12 +912,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   },
   {
    "edition": 1,
@@ -886,6 +946,7 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     },
     {
@@ -897,12 +958,14 @@
       }
      ],
      "support": "",
+     "texte": "",
      "aConfirmer": false
     }
    ],
    "participants": null,
    "photo": "",
-   "recap": ""
+   "recap": "",
+   "resume": ""
   }
  ]
 }
