@@ -532,3 +532,16 @@ a.logo-chip:hover{box-shadow:0 0 0 2px var(--bleu-action)}
 /* date du prochain RDV : plus petite, sur une seule ligne */
 .hero-date{font-size:clamp(26px,5.4vw,76px);white-space:nowrap;line-height:1.05}
 @media (max-width:700px){.stripes{display:none!important}}
+
+/* Contenus d'après-soirée (2026-11-28) : résumé validé + texte dépliable par intervention */
+.sp-resume{margin-top:36px;background:#fff;border-radius:var(--radius);padding:24px 28px;border-left:6px solid var(--bleu)}
+.sp-resume h2{font-size:26px;margin:0 0 12px}
+.sp-resume p{margin:0 0 12px;line-height:1.6}
+.sp-resume p:last-child{margin-bottom:0}
+.sp-talks details summary{list-style:none;cursor:pointer}
+.sp-talks details summary::-webkit-details-marker{display:none}
+.sp-talks .more{display:inline-block;margin-top:8px;font-weight:700;color:var(--bleu-fonce);text-decoration:underline;text-underline-offset:3px}
+.sp-talks .more::after{content:" ▾"}
+.sp-talks details[open] .more::after{content:" ▴"}
+.sp-talks .txt{margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.08)}
+.sp-talks .txt p{margin:0 0 10px;line-height:1.6}

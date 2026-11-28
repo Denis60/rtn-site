@@ -23,10 +23,29 @@ I_QUI, I_SUJET, I_STATUT, I_SUPPORT = "fld1urtUxZPZqARNV", "fld7J5SXze89jxhKb", 
 P_NAME, P_PERSONNE, P_ENTREPRISE, P_LOGO = "fldZU6B96H3TbtgzV", "fldbhpCjzkU7NkCcQ", "fldnaOTbVA3u3n945", "fldIo0DCT3ACGrSAK"
 P_SITE = "fldH6bZqvD6RxQ1RH"
 L_NOM, L_ADRESSE = "fldKAtGXesG09Ysv7", "fldrgfZUrOy3RzuxN"
+# Contenus d'après-soirée (2026-11-28) : publiés sur la page soirée UNIQUEMENT une fois validés
+S_RESUME, S_RESUME_OK = "fldTFo6IGgEcy0zor", "fld0JzXE6gxh3dBpU"
+I_TEXTE, I_TEXTE_STATUT = "fld5PLbt6tlFH3Vvh", "fldSdLYsn8ZBzpGHJ"
+TEXTE_PUBLIABLE = {"validé", "publié"}
 
 INSCRIPTION = "https://docs.google.com/forms/d/e/1FAIpQLSdoK-db3MX8OSTDcKy6phXWfcXxs46Ox_xmTnMmXpevObmzaQ/viewform"
 LINKEDIN = "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-charente/"
 GENERIC_RECAP = "linkedin.com/company/rdv-en-terrain"  # lien par défaut = pas un vrai récap
+
+
+def texte_long(s):
+    """Texte multi-lignes (résumé, texte d'intervention) : garde les paragraphes,
+    retire les lignes faites uniquement de hashtags (utiles sur LinkedIn, pas sur le site)."""
+    lignes = [l.rstrip() for l in (s or "").replace("\r", "").split("\n")]
+    lignes = [l for l in lignes if not re.fullmatch(r"\s*(#\S+\s*)+", l)]
+    txt = re.sub(r"\n{3,}", "\n\n", "\n".join(lignes)).strip()
+    # le rappel « 📅 Prochain RTN … Inscription » vieillit mal sur une page d'archive : on le retire
+    paras = [p for p in re.split(r"\n\s*\n", txt) if not (p.lstrip().startswith("📅") or "Inscription gratuite" in p)]
+    return "\n\n".join(paras).strip()
+
+
+def statut_nom(v):
+    return (v.get("name", "") if isinstance(v, dict) else (v or "")).strip().lower()
 
 
 def clean(s):
@@ -145,6 +164,7 @@ def main():
                 "sujet": clean(f.get(I_SUJET)) or "Sujet à venir",
                 "intervenants": [person(p) for p in f.get(I_QUI, [])],
                 "support": f.get(I_SUPPORT) or "",
+                "texte": texte_long(f.get(I_TEXTE)) if statut_nom(f.get(I_TEXTE_STATUT)) in TEXTE_PUBLIABLE else "",
                 "aConfirmer": bool(upcoming and statut.lower().startswith("à confirmer")),
             })
         return out
@@ -184,6 +204,7 @@ def main():
             "participants": f.get(S_NB),
             "photo": photo,
             "recap": recap,
+            "resume": texte_long(f.get(S_RESUME)) if f.get(S_RESUME_OK) else "",
         })
 
     past = [e for e in events if not e["aVenir"]]

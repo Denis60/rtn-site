@@ -72,6 +72,12 @@ def logo_html(s, prefix=""):
     return f'<{tag}{attrs} class="logo-chip txt">{esc(s["nom"])}</{tag}>'
 
 
+def paras(txt):
+    """Paragraphes séparés par une ligne vide ; retours à la ligne simples conservés."""
+    lien = lambda h: re.sub(r'(https?://[^\s<]+[^\s<.,;:!?)])', r'<a href="\1" target="_blank" rel="noopener">\1</a>', h)
+    return "".join("<p>" + lien(esc(p, quote=False)).replace("\n", "<br>") + "</p>" for p in re.split(r"\n\s*\n", txt.strip()) if p.strip())
+
+
 def slug(e):
     return f"soirees/{e['date']}.html"
 
@@ -221,10 +227,16 @@ def soiree_page(e, data, base, prev_e, next_e, tpl):
     desc = (("Prochaine soirée" if upcoming else "Soirée") + f" de la transformation digitale et IA de terrain en Charente, {short_date(e['date'])}"
             + (f" à {lieu}" if lieu else "") + ". " + ("Au programme : " + " ; ".join(subjects) if subjects else "Programme à venir."))
     desc = desc[:300]
-    talks = "".join(
-        f'<li><h3>{esc(t["sujet"])}</h3><p class="w">{esc(people(t["intervenants"]))}</p>'
-        + (f'<a class="sup" href="{esc(t["support"])}" target="_blank" rel="noopener">Voir le support ↗</a>' if t["support"] else "") + "</li>"
-        for t in e["interventions"]) or "<li><h3>Programme à venir</h3></li>"
+    def talk_li(t):
+        sup = f'<a class="sup" href="{esc(t["support"])}" target="_blank" rel="noopener">Voir le support ↗</a>' if t["support"] else ""
+        head = f'<h3>{esc(t["sujet"])}</h3><p class="w">{esc(people(t["intervenants"]))}</p>'
+        if t.get("texte"):
+            # texte validé de l'intervention : dépliable
+            return (f'<li class="has-txt"><details><summary>{head}<span class="more">Lire le résumé de l\'intervention</span></summary>'
+                    f'<div class="txt">{paras(t["texte"])}</div></details>{sup}</li>')
+        return f"<li>{head}{sup}</li>"
+    talks = "".join(talk_li(t) for t in e["interventions"]) or "<li><h3>Programme à venir</h3></li>"
+    resume = (f'<section class="sp-resume"><h2>Ce qu\'il faut retenir</h2>{paras(e["resume"])}</section>' if e.get("resume") else "")
     photo = (f'<img class="sp-photo" src="../{esc(e["photo"])}" width="1200" height="674" alt="Synthèse de la soirée du {short_date(e["date"])}">' if e["photo"] else "")
     spons = ('<div class="sp-spons"><p class="eyebrow">Merci à</p>' + "".join(logo_html(s, "../") for s in e["sponsors"]) + "</div>") if e["sponsors"] else ""
     recap = f'<p><a class="recap" href="{esc(e["recap"])}" target="_blank" rel="noopener">Lire le récap de la soirée ↗</a></p>' if e["recap"] else ""
@@ -239,6 +251,7 @@ def soiree_page(e, data, base, prev_e, next_e, tpl):
     <p class="sp-meta"><b>18h30 – 21h00</b>{" · " + esc(lieu) if lieu else ""}{" (" + esc(e["ville"]) + ")" if e["ville"] and e["ville"] not in lieu else ""}</p>
     {addr}
   </header>
+  {resume}
   <div class="sp-grid">
     <section><h2>Au programme</h2><ul class="sp-talks">{talks}</ul>{recap}</section>
     <aside>{photo}{spons}</aside>
