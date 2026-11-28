@@ -238,7 +238,9 @@ def soiree_page(e, data, base, prev_e, next_e, tpl):
     talks = "".join(talk_li(t) for t in e["interventions"]) or "<li><h3>Programme à venir</h3></li>"
     resume = (f'<section class="sp-resume"><h2>Ce qu\'il faut retenir</h2>{paras(e["resume"])}</section>' if e.get("resume") else "")
     photo = (f'<img class="sp-photo" src="../{esc(e["photo"])}" width="1200" height="674" alt="Synthèse de la soirée du {short_date(e["date"])}">' if e["photo"] else "")
-    spons = ('<div class="sp-spons"><p class="eyebrow">Merci à</p>' + "".join(logo_html(s, "../") for s in e["sponsors"]) + "</div>") if e["sponsors"] else ""
+    spons = ('<div class="sp-spons"><p class="eyebrow">Merci à</p><div class="sp-logos">' + "".join(logo_html(s, "../") for s in e["sponsors"]) + "</div></div>") if e["sponsors"] else ""
+    # 2026-11-28 : photo et sponsor en tête de page, côte à côte, même taille ; programme en pleine largeur dessous
+    media = f'<div class="sp-media{" solo" if not (photo and spons) else ""}">{photo}{spons}</div>' if (photo or spons) else ""
     recap = f'<p><a class="recap" href="{esc(e["recap"])}" target="_blank" rel="noopener">Lire le récap de la soirée ↗</a></p>' if e["recap"] else ""
     addr = f'<p class="sp-addr">📍 {esc(e["adresse"])}</p>' if e["adresse"] else ""
     nav = '<nav class="sp-nav">' + (f'<a href="{prev_e["date"]}.html">← {short_date(prev_e["date"])}</a>' if prev_e else "<span></span>") \
@@ -251,11 +253,9 @@ def soiree_page(e, data, base, prev_e, next_e, tpl):
     <p class="sp-meta"><b>18h30 – 21h00</b>{" · " + esc(lieu) if lieu else ""}{" (" + esc(e["ville"]) + ")" if e["ville"] and e["ville"] not in lieu else ""}</p>
     {addr}
   </header>
+  {media}
   {resume}
-  <div class="sp-grid">
-    <section><h2>Au programme</h2><ul class="sp-talks">{talks}</ul>{recap}</section>
-    <aside>{photo}{spons}</aside>
-  </div>
+  <section class="sp-prog"><h2>Au programme</h2><ul class="sp-talks">{talks}</ul>{recap}</section>
   <div class="sp-cta">{cta}</div>
   {nav}'''
     jl = ld(event_jsonld(e, base, data["inscription"], upcoming)) + ld({

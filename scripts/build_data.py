@@ -33,6 +33,22 @@ LINKEDIN = "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-chare
 GENERIC_RECAP = "linkedin.com/company/rdv-en-terrain"  # lien par défaut = pas un vrai récap
 
 
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+
+def dates_absolues(txt, iso):
+    """Sur le site (page d'archive), « jeudi dernier » & co. n'ont pas de sens : on les remplace
+    par la date de la soirée. Les textes LinkedIn d'origine gardent leur formulation relative."""
+    if not txt or not iso:
+        return txt
+    d = date.fromisoformat(iso)
+    jour = f"{d.day} {MOIS_FR[d.month - 1]}"
+    rel = r"(?:jeudi|mardi|mercredi|lundi|vendredi)\s+(?:dernier|soir)|ce\s+(?:jeudi|mardi|mercredi|lundi|vendredi)(?:\s+soir)?|hier\s+soir|la\s+semaine\s+dernière"
+    txt = re.sub(r"\b(?:de|du)\s+(?:" + rel + r")\b", "du " + jour, txt, flags=re.I)
+    txt = re.sub(r"\b(?:" + rel + r")\b", "le " + jour, txt, flags=re.I)
+    return txt
+
+
 def texte_long(s):
     """Texte multi-lignes (résumé, texte d'intervention) : garde les paragraphes,
     retire les lignes faites uniquement de hashtags (utiles sur LinkedIn, pas sur le site)."""
@@ -149,7 +165,7 @@ def main():
             site = "https://" + site
         return {"nom": name, "logo": logo, "site": site}
 
-    def talks(ids, upcoming):
+    def talks(ids, upcoming, iso=None):
         out = []
         for iid in ids:
             f = itv.get(iid)
@@ -164,7 +180,7 @@ def main():
                 "sujet": clean(f.get(I_SUJET)) or "Sujet à venir",
                 "intervenants": [person(p) for p in f.get(I_QUI, [])],
                 "support": f.get(I_SUPPORT) or "",
-                "texte": texte_long(f.get(I_TEXTE)) if statut_nom(f.get(I_TEXTE_STATUT)) in TEXTE_PUBLIABLE else "",
+                "texte": dates_absolues(texte_long(f.get(I_TEXTE)), iso) if statut_nom(f.get(I_TEXTE_STATUT)) in TEXTE_PUBLIABLE else "",
                 "aConfirmer": bool(upcoming and statut.lower().startswith("à confirmer")),
             })
         return out
@@ -200,11 +216,11 @@ def main():
             "adresse": adresse(lf.get(L_ADRESSE)),
             "ville": ville,
             "sponsors": [sponsor(p) for p in f.get(S_SPONSOR, [])],
-            "interventions": talks(f.get(S_INTERV, []), upcoming),
+            "interventions": talks(f.get(S_INTERV, []), upcoming, f[S_DATE]),
             "participants": f.get(S_NB),
             "photo": photo,
             "recap": recap,
-            "resume": texte_long(f.get(S_RESUME)) if f.get(S_RESUME_OK) else "",
+            "resume": dates_absolues(texte_long(f.get(S_RESUME)), f[S_DATE]) if f.get(S_RESUME_OK) else "",
         })
 
     past = [e for e in events if not e["aVenir"]]

@@ -545,3 +545,19 @@ a.logo-chip:hover{box-shadow:0 0 0 2px var(--bleu-action)}
 .sp-talks details[open] .more::after{content:" ▴"}
 .sp-talks .txt{margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.08)}
 .sp-talks .txt p{margin:0 0 10px;line-height:1.6}
+
+/* 2026-11-28 : page soirée — photo + sponsor en tête (même taille), programme pleine largeur */
+.sp-media{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px;align-items:stretch}
+.sp-media.solo{grid-template-columns:1fr}
+.sp-media .sp-photo{margin:0;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sp-media .sp-spons{background:#fff;border-radius:var(--radius);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding:24px;gap:12px;border:1px solid #D9CFC3}
+.sp-media .sp-spons .eyebrow{margin:0;text-align:center}
+.sp-media .sp-logos{flex:1;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;min-height:0}
+.sp-media .sp-logos .logo-chip{border:0;height:auto;min-width:0;padding:0;background:none;flex:1 1 40%;max-width:100%;display:flex;align-items:center;justify-content:center}
+.sp-media .sp-logos .logo-chip img{max-height:200px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.sp-media .sp-logos .logo-chip:only-child img{max-height:240px;width:80%}
+.sp-prog{margin-top:40px}
+.sp-prog h2{font-size:28px;margin-bottom:18px}
+@media (max-width:760px){.sp-media{grid-template-columns:1fr}}
+.soiree-page section.sp-prog{padding:0}
+.sp-media .sp-spons .eyebrow{text-align:left;align-self:flex-start}
