@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T15:16+01:00",
+ "generatedAt": "2026-11-28T21:10+01:00",
  "inscription": "https://docs.google.com/forms/d/e/1FAIpQLSdoK-db3MX8OSTDcKy6phXWfcXxs46Ox_xmTnMmXpevObmzaQ/viewform",
  "linkedin": "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-charente/",
  "stats": {
@@ -14,8 +14,8 @@
   "date": "2026-12-17",
   "aVenir": true,
   "programmePret": true,
-  "lieu": "CCI business school",
-  "adresse": "135, Boulevard Salvador Allende, 16340 L’ISLE D’ESPAGNAC",
+  "lieu": "CESI",
+  "adresse": "4 Rue Camille Claudel, 16400 La Couronne",
   "ville": "Angoulême",
   "sponsors": [
    {
@@ -133,7 +133,7 @@
     }
    ],
    "participants": null,
-   "photo": "",
+   "photo": "assets/photos/soiree-2026-11-26.jpg",
    "recap": ""
   },
   {
