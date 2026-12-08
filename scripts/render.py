@@ -82,10 +82,31 @@ def slug(e):
     return f"soirees/{e['date']}.html"
 
 
+def commune(c):
+    """L’ISLE D’ESPAGNAC → L’Isle d’Espagnac."""
+    if not c.isupper():
+        return c
+    t = c.title()
+    return re.sub(r"(?<=[\s-])(D|L)(?=['’])", lambda m: m.group(1).lower(), t)
+
+
+def postal_address(adr, ville):
+    """Découpe « rue, 16000 Commune » en rue / code postal / commune (Google Event)."""
+    adr = (adr or "").strip()
+    a = {"@type": "PostalAddress", "addressRegion": "Charente", "addressCountry": "FR"}
+    m = re.search(r"^(.*?)[,\s]*\b(16\d{3})\s+(.+)$", adr)
+    if m:
+        rue, cp, com = m.group(1).strip(" ,"), m.group(2), m.group(3).strip()
+        a.update({"streetAddress": rue or com, "postalCode": cp,
+                  "addressLocality": commune(com)})
+    else:
+        a.update({"streetAddress": adr or ville or "Charente", "addressLocality": ville or "Angoulême"})
+    return a
+
+
 def event_jsonld(e, base, inscription, upcoming):
     loc = {"@type": "Place", "name": lieu_nom(e["lieu"]) or "Lieu communiqué aux inscrits"}
-    loc["address"] = {"@type": "PostalAddress", "streetAddress": e["adresse"] or e["ville"] or "Charente",
-                      "addressLocality": e["ville"] or "Angoulême", "addressRegion": "Charente", "addressCountry": "FR"}
+    loc["address"] = postal_address(e["adresse"], e["ville"])
     j = {
         "@context": "https://schema.org", "@type": "Event",
         "name": f"RDV en terrain numérique — {long_date(e['date'])}",
@@ -98,9 +119,12 @@ def event_jsonld(e, base, inscription, upcoming):
         "location": loc,
         "image": [f"{base}/{e['photo']}" if e.get("photo") else f"{base}/assets/ambiance/salle-1.jpg"],
         "url": f"{base}/{slug(e)}",
-        "organizer": {"@type": "Organization", "name": "RDV en terrain numérique", "url": f"{base}/"},
+        "inLanguage": "fr",
+        "organizer": {"@type": "Organization", "@id": f"{base}/#organisation", "name": "RDV en terrain numérique",
+                      "url": f"{base}/", "logo": f"{base}/assets/logo-rtn.png"},
     }
-    perf = [{"@type": "Person", "name": p["nom"]} for t in e["interventions"] for p in t["intervenants"] if p["nom"]]
+    perf = [{"@type": "Person", "name": p["nom"],
+             **({"worksFor": {"@type": "Organization", "name": p["entreprise"]}} if p.get("entreprise") else {})} for t in e["interventions"] for p in t["intervenants"] if p["nom"]]
     if perf:
         j["performer"] = perf
     if e["sponsors"]:
@@ -290,7 +314,8 @@ def render_all(data, root):
 
     n = data["prochaine"]
     jl = [{
-        "@context": "https://schema.org", "@type": "Organization", "name": "RDV en terrain numérique",
+        "@context": "https://schema.org", "@type": "Organization", "@id": f"{base}/#organisation", "name": "RDV en terrain numérique",
+        "logo": f"{base}/assets/logo-rtn.png",
         "alternateName": "Rendez-vous en terrain numérique", "url": f"{base}/",
         "description": "Les rencontres de la transformation digitale et IA de terrain, en Charente : retours d'expérience, échanges et cocktail.",
         "areaServed": "Charente", "sameAs": [data["linkedin"]]},
