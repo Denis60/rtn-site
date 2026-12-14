@@ -354,7 +354,8 @@ def render_all(data, root):
             os.remove(os.path.join(root, "soirees", f))
 
     today = datetime.now(TZ).date().isoformat()
-    urls = [(f"{base}/", today, "daily", "1.0"), (f"{base}/mentions-legales.html", today, "yearly", "0.1")]
+    # mentions-legales.html est volontairement en noindex : ne pas la lister dans le sitemap
+    urls = [(f"{base}/", today, "daily", "1.0")]
     urls += [(f"{base}/{slug(e)}", today if e["aVenir"] else e["date"], "weekly" if e["aVenir"] else "yearly", "0.8" if e["aVenir"] else "0.6") for e in chrono]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, m, c, p in urls]
