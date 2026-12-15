@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T23:48+01:00",
+ "generatedAt": "2026-12-15T14:59+01:00",
  "inscription": "https://docs.google.com/forms/d/e/1FAIpQLSdoK-db3MX8OSTDcKy6phXWfcXxs46Ox_xmTnMmXpevObmzaQ/viewform",
  "linkedin": "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-charente/",
  "stats": {
@@ -77,7 +77,11 @@
    "lieu": ""
   },
   {
-   "date": "2027-03-25",
+   "date": "2027-03-18",
+   "lieu": ""
+  },
+  {
+   "date": "2027-04-29",
    "lieu": ""
   }
  ],
