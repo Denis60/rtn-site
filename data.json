@@ -1,47 +1,35 @@
 {
- "generatedAt": "2026-12-17T12:44+01:00",
+ "generatedAt": "2026-12-18T12:24+01:00",
  "inscription": "https://docs.google.com/forms/d/e/1FAIpQLSdoK-db3MX8OSTDcKy6phXWfcXxs46Ox_xmTnMmXpevObmzaQ/viewform",
  "linkedin": "https://www.linkedin.com/company/rdv-en-terrain-num%C3%A9rique-charente/",
  "stats": {
-  "soirees": 15,
-  "presentations": 44,
-  "intervenants": 29,
+  "soirees": 16,
+  "presentations": 48,
+  "intervenants": 31,
   "lieux": 7,
   "depuis": "2024-09-23"
  },
  "prochaine": {
-  "edition": 16,
-  "date": "2026-12-17",
+  "edition": 17,
+  "date": "2027-01-21",
   "aVenir": true,
   "programmePret": true,
-  "lieu": "CESI",
-  "adresse": "4 Rue Camille Claudel, 16400 La Couronne",
+  "lieu": "Krysalide",
+  "adresse": "Parc d'activités, 70 Rue Jean Doucet, 16470 Saint-Michel",
   "ville": "Angoulême",
   "sponsors": [
    {
-    "nom": "CESI",
-    "logo": "assets/logos/recuvXXoGKNDBZC39-5c6bd3a3.png",
-    "site": ""
+    "nom": "Memorandum AI",
+    "logo": "assets/logos/recIgMtlDpwq2EyD8-41556050.png",
+    "site": "https://www.memorandum-ai.com"
    }
   ],
   "interventions": [
    {
-    "sujet": "IA en entreprise : moins de promesses, plus de résultats.",
+    "sujet": "Le sentier avant le goudron : design, IA et agilité",
     "intervenants": [
      {
-      "nom": "Davy Foulatier",
-      "entreprise": "Korum"
-     }
-    ],
-    "support": "",
-    "texte": "",
-    "aConfirmer": false
-   },
-   {
-    "sujet": "Moi, Son.IA. Augmentée malgré moi",
-    "intervenants": [
-     {
-      "nom": "Sonia Bilon",
+      "nom": "Christophe Raballard",
       "entreprise": ""
      }
     ],
@@ -50,11 +38,23 @@
     "aConfirmer": false
    },
    {
-    "sujet": "De la photo argentique à la photo agentique",
+    "sujet": "Repenser la République Numérique et l'Open Data - La position d'OpenStreetMap France",
     "intervenants": [
      {
-      "nom": "Philippe Metifet",
-      "entreprise": "Photographe"
+      "nom": "Benoit Ribon",
+      "entreprise": "Dynartio"
+     }
+    ],
+    "support": "",
+    "texte": "",
+    "aConfirmer": false
+   },
+   {
+    "sujet": "La gestion de projet assistée par IA",
+    "intervenants": [
+     {
+      "nom": "Michael Ouadahi",
+      "entreprise": "Smatis"
      }
     ],
     "support": "",
@@ -69,10 +69,6 @@
  },
  "suivantes": [
   {
-   "date": "2027-01-21",
-   "lieu": ""
-  },
-  {
    "date": "2027-02-18",
    "lieu": ""
   },
@@ -86,6 +82,64 @@
   }
  ],
  "historique": [
+  {
+   "edition": 16,
+   "date": "2026-12-17",
+   "aVenir": false,
+   "programmePret": true,
+   "lieu": "CESI",
+   "adresse": "4 Rue Camille Claudel, 16400 La Couronne",
+   "ville": "Angoulême",
+   "sponsors": [
+    {
+     "nom": "CESI",
+     "logo": "assets/logos/recuvXXoGKNDBZC39-5c6bd3a3.png",
+     "site": ""
+    }
+   ],
+   "interventions": [
+    {
+     "sujet": "IA en entreprise : moins de promesses, plus de résultats.",
+     "intervenants": [
+      {
+       "nom": "Davy Foulatier",
+       "entreprise": "Korum"
+      }
+     ],
+     "support": "",
+     "texte": "",
+     "aConfirmer": false
+    },
+    {
+     "sujet": "Moi, Son.IA. Augmentée malgré moi",
+     "intervenants": [
+      {
+       "nom": "Sonia Bilon",
+       "entreprise": ""
+      }
+     ],
+     "support": "",
+     "texte": "",
+     "aConfirmer": false
+    },
+    {
+     "sujet": "De la photo argentique à la photo agentique",
+     "intervenants": [
+      {
+       "nom": "Philippe Metifet",
+       "entreprise": "Photographe"
+      }
+     ],
+     "support": "",
+     "texte": "",
+     "aConfirmer": false
+    }
+   ],
+   "participants": null,
+   "photo": "",
+   "recap": "",
+   "resume": ""
+  },
   {
    "edition": 15,
    "date": "2026-11-26",
@@ -398,6 +452,18 @@
       {
        "nom": "Loïc Velasco",
        "entreprise": "IAassiste"
+      }
+     ],
+     "support": "",
+     "texte": "",
+     "aConfirmer": false
+    },
+    {
+     "sujet": "Position de l’association xx. Numérique",
+     "intervenants": [
+      {
+       "nom": "Benoit Ribon",
+       "entreprise": "Dynartio"
       }
      ],
      "support": "",
